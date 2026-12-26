@@ -1,26 +1,30 @@
-import { afterNextRender, Service, signal } from '@angular/core';
+import { afterNextRender, Service } from '@angular/core';
+import { SyncedStore } from '../account/synced-store';
+import { READING_STORAGE_KEY } from '../reading/reading.model';
 
-/** Device-local study marks stay available even when Firebase is not configured. */
+/** The lessons marked as studied: kept in this browser and, for the current user, in Firestore. */
 @Service()
 export class CookingStudyService {
-	readonly marked = signal<string[]>([]);
+	private readonly _store = new SyncedStore<string[], boolean>({
+		key: READING_STORAGE_KEY,
+		doc: 'cooking-reading',
+		field: 'read',
+		empty: [],
+		apply: (marked, changes) => [
+			...marked.filter((slug) => changes[slug] !== false),
+			...Object.keys(changes).filter((slug) => changes[slug] && !marked.includes(slug)),
+		],
+		changesOf: (marked) => Object.fromEntries(marked.map((slug) => [slug, true])),
+	});
+
+	readonly marked = this._store.value;
+
 	constructor() {
-		afterNextRender(() => {
-			try {
-				const raw: unknown = JSON.parse(localStorage.getItem('cooking_reading') ?? '[]');
-				if (Array.isArray(raw))
-					this.marked.set(raw.filter((v): v is string => typeof v === 'string'));
-			} catch {}
-		});
+		// read after the first render, so the prerendered page and the browser start with the same markup
+		afterNextRender(() => this._store.load());
 	}
+
 	toggle(slug: string) {
-		this.marked.update((values) =>
-			values.includes(slug) ? values.filter((v) => v !== slug) : [...values, slug],
-		);
-		try {
-			localStorage.setItem('cooking_reading', JSON.stringify(this.marked()));
-		} catch {
-			/* Marks remain available for this visit. */
-		}
+		this._store.change({ [slug]: !this.marked().includes(slug) });
 	}
 }

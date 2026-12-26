@@ -1,39 +1,35 @@
-import { afterNextRender, computed, Service, signal } from '@angular/core';
+import { afterNextRender, computed, Service } from '@angular/core';
+import { SyncedStore } from '../account/synced-store';
+import { PRACTICE_STORAGE_KEY } from '../practice/practice.model';
 
-/** Where the results are kept in this browser. */
-const STORAGE_KEY = 'cooking_practice';
+/** Exercise id to whether the latest answer was right. */
+type ExerciseResults = Record<string, boolean>;
 
 /**
- * Practice results, kept on this device: for every exercise, whether the last answer was right. Exercises
- * never answered are simply missing.
+ * Practice results: for every exercise, whether the last answer was right. Exercises never answered are simply
+ * missing. Kept in this browser and, for the current user, in Firestore.
  */
 @Service()
 export class CookingPracticeService {
-	/** Exercise id to whether the latest answer was correct. */
-	readonly results = signal<Record<string, boolean>>({});
+	private readonly _store = new SyncedStore<ExerciseResults, boolean>({
+		key: PRACTICE_STORAGE_KEY,
+		doc: 'cooking-practice',
+		field: 'scores',
+		empty: {},
+		apply: (results, changes) => ({ ...results, ...changes }),
+		changesOf: (results) => results,
+	});
+
+	readonly results = this._store.value;
 	readonly correctCount = computed(() => Object.values(this.results()).filter(Boolean).length);
 
 	constructor() {
 		// read after the first render, so the prerendered page and the browser start with the same markup
-		afterNextRender(() => {
-			try {
-				const raw: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}');
-				if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
-					const clean: Record<string, boolean> = {};
-					for (const [id, value] of Object.entries(raw)) if (typeof value === 'boolean') clean[id] = value;
-					this.results.set(clean);
-				}
-			} catch {}
-		});
+		afterNextRender(() => this._store.load());
 	}
 
 	record(id: string, correct: boolean) {
-		this.results.update((results) => ({ ...results, [id]: correct }));
-		try {
-			localStorage.setItem(STORAGE_KEY, JSON.stringify(this.results()));
-		} catch {
-			/* The results last for this visit. */
-		}
+		this._store.change({ [id]: correct });
 	}
 
 	/** How many exercises of a theory were answered, and how many of those correctly (ids look like cooking-003-02). */
