@@ -1,9 +1,8 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import type { Auth, User } from 'firebase/auth';
 import { AccountService } from '../account/account.service';
-import { UserDataService } from '../account/user-data.service';
 import { FirebaseService } from '../firebase/firebase.service';
-import { PRACTICE_STORAGE_KEY } from '../practice/practice-score';
+import { PRACTICE_STORAGE_KEY } from '../practice/practice.model';
 import { READING_STORAGE_KEY } from '../reading/reading.model';
 
 /**
@@ -14,7 +13,6 @@ import { READING_STORAGE_KEY } from '../reading/reading.model';
 export class AuthService {
 	private readonly _firebase = inject(FirebaseService);
 	private readonly _account = inject(AccountService);
-	private readonly _data = inject(UserDataService);
 
 	/**
 	 * `undefined` until Firebase restores the session; `null` only when even a guest could not be signed in.
@@ -62,9 +60,8 @@ export class AuthService {
 				!credential
 			)
 				throw error;
-			const guestScores = await this._data.loadScores(guest.uid);
+			// the guest's results are on this device too, and move over when the progress services see the new user
 			user = (await signInWithCredential(auth, credential)).user;
-			await this._data.mergeScores(user.uid, guestScores);
 		}
 
 		this.user.set(user);

@@ -14,6 +14,7 @@ import { LoadingService } from './feature/loading/loading.service';
 import { SplashComponent } from './components/splash/splash.component';
 import { CookingPrintService } from './feature/cooking/print.service';
 import { CookingPrintLessonsComponent } from './pages/cooking-theory/print-lessons.component';
+import { CookingPracticeService } from './feature/cooking/practice.service';
 import { CookingPointsService } from './feature/cooking/points.service';
 import { CookingControlsComponent } from './pages/cooking-theory/controls.component';
 import { CookingCatalogFilters } from './feature/cooking/catalog-filters.service';
@@ -203,6 +204,9 @@ export class App {
 		return paths.some((p) => this.url() === p || this.url().startsWith(p + '/'));
 	}
 	constructor() {
+		// the saved marks and results follow the user from the first page on
+		inject(CookingPointsService);
+		inject(CookingPracticeService);
 		inject(CanonicalService).initialize();
 		effect(() => {
 			if (!this.theories()) this.filters.panelOpen.set(false);
