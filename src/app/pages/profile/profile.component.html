@@ -90,7 +90,7 @@
 
 	<app-preferences />
 
-	@if (!isGuest()) {
+	@if (user() && !isGuest()) {
 		<button
 			class="ds-btn ds-btn-outline ds-btn-lg w-full"
 			type="button"

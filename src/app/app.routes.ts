@@ -43,35 +43,24 @@ export const routes: Routes = [
 				const lesson = (await COOKING_LOADERS[theory.slug]()).default as CookingTheory;
 				return {
 					...buildRouteMeta(companyProfile, '/theories/' + theory.slug),
-					title: lesson.title.en,
-					description: lesson.en.short,
+					title: lesson.title.ua,
+					description: lesson.ua.short,
+					image: buildRouteMeta(companyProfile, '/theories').image,
 				};
 			},
 		},
-		data: page('/theories/' + theory.slug, 'lesson'),
+		data: page('/theories', 'lesson'),
 	})),
 	{
 		path: 'glossary',
 		loadComponent: () => import('./pages/cooking-glossary/glossary.component').then((m) => m.GlossaryComponent),
-		data: {
-			meta: {
-				...buildRouteMeta(companyProfile, '/glossary'),
-				title: 'Cooking glossary',
-				description: '289 kitchen words and what they mean, from active time and doneness to emulsion and the Maillard reaction, in English and Ukrainian.',
-			},
-		},
+		data: { meta: buildRouteMeta(companyProfile, '/glossary') },
 	},
 	// world recipes: the list, and one page per recipe whose text loads when it opens
 	{
 		path: 'recipes',
 		loadComponent: () => import('./pages/recipes/recipes.component').then((m) => m.RecipesComponent),
-		data: {
-			meta: {
-				...buildRouteMeta(companyProfile, '/recipes'),
-				title: 'World recipes',
-				description: 'More than 1,400 dishes from around the world, with ingredients, steps and times, in English and Ukrainian.',
-			},
-		},
+		data: { meta: buildRouteMeta(companyProfile, '/recipes') },
 	},
 	{
 		path: 'recipes/:slug',
@@ -84,7 +73,8 @@ export const routes: Routes = [
 				const row = (await import('./pages/recipes/world-recipes.data')).worldRecipeRow(slug);
 				return {
 					...buildRouteMeta(companyProfile, '/recipes/' + slug),
-					title: row?.title.en ?? 'Page not found',
+					title: row?.title.ua ?? 'Сторінку не знайдено',
+					image: buildRouteMeta(companyProfile, '/recipes').image,
 					...(row ? {} : { robots: 'noindex, follow' }),
 				};
 			},
@@ -104,13 +94,12 @@ export const routes: Routes = [
 		path: 'cook/recipe',
 		loadComponent: () => import('./pages/cook/recipe-builder.component').then((m) => m.RecipeBuilderComponent),
 		// a form the author fills in: not for search results
-		data: { meta: { ...buildRouteMeta(companyProfile, '/cook'), title: 'New recipe', robots: 'noindex, follow' } },
+		data: { meta: { ...buildRouteMeta(companyProfile, '/cook'), title: 'Новий рецепт', robots: 'noindex, follow' } },
 	},
 	{
 		path: 'cook',
 		loadComponent: () => import('./pages/cook/cook.component').then((m) => m.CookComponent),
-		// empty for now, so it stays out of search results
-		data: { meta: { ...buildRouteMeta(companyProfile, '/cook'), title: 'Cook', robots: 'noindex, follow' } },
+		data: { meta: buildRouteMeta(companyProfile, '/cook') },
 	},
 	{
 		path: 'privacy',

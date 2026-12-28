@@ -23,7 +23,8 @@ export const PRACTICE_ROUTES: Routes = [
 			},
 			meta: (route: ActivatedRouteSnapshot) => ({
 				...buildRouteMeta(companyProfile, '/practices/' + route.paramMap.get('slug')),
-				title: 'Practice',
+				title: 'Практика',
+				image: buildRouteMeta(companyProfile, '/practices').image,
 				robots: 'noindex, follow',
 			}),
 		},

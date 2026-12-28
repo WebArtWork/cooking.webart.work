@@ -1,47 +1,77 @@
 {
   "_id": "",
-  "name": "Cooking",
-  "title": "Cooking | Learn the art and science of cooking",
-  "description": "Learn cooking through 288 English and Ukrainian theories: short explanations, detailed principles, practical examples and linked sources.",
-  "image": "https://cooking.webart.work/seo/cooking.jpg",
+  "name": "Кулінарія",
+  "title": "Кулінарія | Навчіться готувати",
+  "description": "Кулінарні техніки, практичні завдання й рецепти українською та англійською. Від підготовки продуктів до готової страви.",
+  "image": "https://cooking.webart.work/seo/dashboard.jpg",
   "siteUrl": "https://cooking.webart.work",
   "defaultSeo": {
-    "title": "Cooking | Learn the art and science of cooking",
-    "description": "Learn cooking through 288 English and Ukrainian theories: short explanations, detailed principles, practical examples and linked sources.",
-    "image": "/seo/cooking.jpg",
-    "author": "Cooking"
+    "title": "Кулінарія | Навчіться готувати",
+    "description": "Кулінарні техніки, практичні завдання й рецепти українською та англійською. Від підготовки продуктів до готової страви.",
+    "image": "/seo/dashboard.jpg",
+    "author": "Кулінарія"
   },
   "pageSeo": {
     "/": {
-      "title": "Cooking | Learn the art and science of cooking",
-      "description": "Learn cooking through 288 English and Ukrainian theories: short explanations, detailed principles, practical examples and linked sources.",
-      "image": "/seo/cooking.jpg"
+      "title": "Кулінарія | Навчіться готувати",
+      "description": "Кулінарні техніки, практичні завдання й рецепти українською та англійською. Від підготовки продуктів до готової страви.",
+      "image": "/seo/dashboard.jpg"
     },
     "/theories": {
-      "title": "Cooking theories",
-      "description": "Browse and search 288 bilingual cooking theories in 22 topics. Read short and detailed versions, follow related lessons and print your study material.",
-      "image": "/seo/cooking.jpg"
+      "title": "Теорія кулінарії",
+      "description": "Вивчайте кулінарні техніки у 288 коротких і докладних уроках українською та англійською.",
+      "image": "/seo/theory.jpg"
     },
     "/practices": {
-      "title": "Cooking practice",
-      "description": "Preview the planned practical cooking activities, from ingredient choices to recipe proportions.",
-      "image": "/seo/cooking.jpg"
+      "title": "Кулінарна практика",
+      "description": "Закріплюйте теорію завданнями про інгредієнти, пропорції та техніки приготування.",
+      "image": "/seo/practice.jpg"
     },
     "/explore": {
-      "title": "Explore cooking theories",
-      "description": "Browse cooking topics, from food safety and knife skills to baking and fermentation, or open a random theory.",
-      "image": "/seo/cooking.jpg"
+      "title": "Огляд рецептів",
+      "description": "Знайомтеся з рецептами, кухарями та кулінарними школами.",
+      "image": "/seo/explore.jpg"
+    },
+    "/recipes": {
+      "title": "Рецепти світу",
+      "description": "Понад 1400 страв із різних країн з інгредієнтами, кроками й часом приготування.",
+      "image": "/seo/explore.jpg"
+    },
+    "/cook": {
+      "title": "Готуйте крок за кроком",
+      "description": "Добирайте рецепти за наявними інгредієнтами й додавайте власні страви.",
+      "image": "/seo/cook.jpg",
+      "robots": "noindex, follow"
+    },
+    "/glossary": {
+      "title": "Кулінарний словник",
+      "description": "Словник кулінарних термінів українською й англійською з поясненнями для початківців.",
+      "image": "/seo/glossary.jpg"
     },
     "/privacy": {
-      "title": "Privacy",
-      "description": "How Cooking handles accounts, preferences and saved data.",
-      "image": "/seo/cooking.jpg"
+      "title": "Конфіденційність",
+      "description": "Як Кулінарія обробляє дані облікових записів, налаштувань і збережених рецептів.",
+      "image": "/seo/privacy.jpg"
     },
     "/licenses": {
-      "title": "Licenses and credits",
-      "description": "Design, photography, type and software credits for Cooking.",
-      "image": "/seo/cooking.jpg"
+      "title": "Ліцензії та подяки",
+      "description": "Ліцензії та відомості про шрифти, дизайн, фотографії й програмне забезпечення Кулінарії.",
+      "image": "/seo/licenses.jpg"
+    },
+    "/sign-in": {
+      "title": "Увійти",
+      "description": "Увійдіть, щоб зберігати рецепти й навчальний прогрес.",
+      "image": "/seo/sign-in.jpg",
+      "robots": "noindex, nofollow"
+    },
+    "/profile": {
+      "title": "Ваш профіль",
+      "description": "Керуйте налаштуваннями та переглядайте навчальний прогрес.",
+      "image": "/seo/profile.jpg",
+      "robots": "noindex, nofollow"
     }
   },
-  "logo": "/logo.png"
+  "logo": "/logo.png",
+  "lang": "uk",
+  "locale": "uk_UA"
 }
