@@ -170,28 +170,16 @@ write(
 	`// Generated from the original Cooking Markdown. One lazy chunk per lesson.\nexport const COOKING_LOADERS: Record<string, () => Promise<{default: unknown}>> = {\n${theories.map((t) => ` '${t.slug}': () => import('../../../data/cooking/lessons/${String(t.id).padStart(3, '0')}.json'),`).join('\n')}\n};\n`,
 );
 const company = JSON.parse(read('src/data/company/company.json'));
-for (const key of Object.keys(company.pageSeo))
-	if (key.startsWith('/theories/')) delete company.pageSeo[key];
-company.description =
-	`Learn cooking through ${manifest.files.length} English and Ukrainian theories: short explanations, detailed principles, practical examples and linked sources.`;
-company.defaultSeo.description = company.description;
-company.pageSeo['/'].description = company.description;
-company.pageSeo['/theories'] = {
-	title: 'Cooking theories',
-	description:
-		`Browse and search ${manifest.files.length} bilingual cooking theories in ${groups.length} topics. Read short and detailed versions, follow related lessons and print your study material.`,
-	image: '/seo/cooking.jpg',
-};
+const theoryImage = company.pageSeo['/theories'].image;
 json(
 	'src/data/cooking/seo.json',
 	Object.fromEntries(
 		theories.map((theory) => [
 			'/theories/' + theory.slug,
-			{ title: theory.title.en, description: theory.en.short, image: '/seo/cooking.jpg' },
+			{ title: theory.title.ua, description: theory.ua.short, image: theoryImage },
 		]),
 	),
 );
-json('src/data/company/company.json', company);
 console.log(
 	`Imported ${theories.length} Cooking theories, ${theories.length * 2} language versions, ${groups.length} groups and original source links.`,
 );

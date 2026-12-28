@@ -98,12 +98,13 @@ for (const card of catalog.theories) {
 	if (process.argv.includes('--built')) {
 		const html = read(`dist/app/browser/theories/${card.slug}/index.html`),
 			text = plainHtml(html);
-		assert(text.includes(clean(lesson.title.en)), `Rendered title missing: ${card.id}`);
+		assert(text.includes(clean(lesson.title.ua)), `Rendered title missing: ${card.id}`);
+		assert.match(html, /<html\b[^>]*\blang="uk"/i, 'Missing Ukrainian HTML language');
 		const metaDescription=html.match(/<meta name="description" content="([^"]*)"/);
 		assert(metaDescription,`Description metadata missing: ${card.id}`);
-		assert.equal(clean(plainHtml(metaDescription[1])),clean(lesson.en.short),`Description metadata changed: ${card.id}`);
-		assert(plainHtml(html.match(/<title>(.*?)<\/title>/s)?.[1] ?? '').includes(lesson.title.en),`Lesson title metadata missing: ${card.id}`);
-		for (const part of lesson.en.sections.filter((s) => s.title !== 'Related theories')) {
+		assert.equal(clean(plainHtml(metaDescription[1])),clean(lesson.ua.short),`Description metadata changed: ${card.id}`);
+		assert(plainHtml(html.match(/<title>(.*?)<\/title>/s)?.[1] ?? '').includes(lesson.title.ua),`Lesson title metadata missing: ${card.id}`);
+		for (const part of lesson.ua.sections.filter((s) => s.title !== 'Пов’язані теорії')) {
 			assert(text.includes(clean(part.title)), `Rendered section title missing: ${card.id}`);
 			assert(
 				text.includes(clean(part.text)),
@@ -114,13 +115,33 @@ for (const card of catalog.theories) {
 			html.includes(`https://cooking.webart.work/theories/${card.slug}`),
 			`Canonical missing: ${card.id}`,
 		);
-		assert(html.includes('/seo/cooking.jpg'), `Generic cover missing: ${card.id}`);
+		assert(html.includes('/seo/theory.jpg'), `Generic cover missing: ${card.id}`);
 		for (const url of lesson.references)
 			assert(
 				html.includes(url.replaceAll('&', '&amp;')) || html.includes(url),
 				`Source link missing: ${card.id}`,
 			);
 	}
+}
+if (process.argv.includes('--built')) {
+	const company = JSON.parse(read('src/data/company/company.json'));
+	for (const [route, page] of Object.entries(company.pageSeo)) {
+		const html = read('dist/app/browser' + (route === '/' ? '' : route) + '/index.html');
+		const tags = html.match(/<meta\b[^>]*>/g) ?? [];
+		assert.match(html, /<html\b[^>]*\blang="uk"/i, route + ': Ukrainian HTML language');
+		for (const key of ['og:image', 'twitter:image']) {
+			assert(
+				tags.some((tag) => tag.includes('="' + key + '"') && tag.includes('content="' + company.siteUrl + page.image + '"')),
+				route + ': missing ' + key + ' for ' + page.image,
+			);
+		}
+		if (page.robots) {
+			assert(tags.some((tag) => tag.includes('name="robots"') && tag.includes('content="' + page.robots + '"')), route + ': incorrect robots metadata');
+		}
+		const imagePath = path.join(root, 'dist/app/browser', page.image);
+		assert(fs.statSync(imagePath).size < 300_000, route + ': share image too large');
+	}
+	console.log('Verified Ukrainian route metadata and share images.');
 }
 console.log(
 	`Verified ${total} unchanged originals, ${total * 2} language versions, ${detailedParts} detailed sections, source links and ${catalog.groups.length} topic groups${process.argv.includes('--built') ? `, plus all ${total} prerendered lessons` : ''}.`,

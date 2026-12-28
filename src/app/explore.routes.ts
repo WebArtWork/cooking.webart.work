@@ -23,8 +23,9 @@ const detail = (
 			const item = (await items()).find((card) => card.slug === slug);
 			return {
 				...buildRouteMeta(companyProfile, '/' + kind + '/' + slug),
-				title: item?.name ?? 'Page not found',
-				description: item?.text.en ?? '',
+				title: item?.name ?? 'Сторінку не знайдено',
+				description: item?.text.ua ?? '',
+				image: buildRouteMeta(companyProfile, '/explore').image,
 				...(item ? {} : { robots: 'noindex, follow' }),
 			};
 		},

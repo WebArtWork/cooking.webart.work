@@ -1,4 +1,4 @@
-import { NgOptimizedImage } from '@angular/common';
+import { DOCUMENT, NgOptimizedImage } from '@angular/common';
 import { afterNextRender, Component, computed, effect, inject } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { Meta } from '@angular/platform-browser';
@@ -10,6 +10,7 @@ import type { IconName } from './components/icon/icon.data';
 import { AuthService } from './feature/auth/auth.service';
 import { companyProfile } from './feature/company/company.data';
 import { TPipe } from './feature/i18n/t.pipe';
+import { I18nService } from './feature/i18n/i18n.service';
 import { LoadingService } from './feature/loading/loading.service';
 import { SplashComponent } from './components/splash/splash.component';
 import { CookingPrintService } from './feature/cooking/print.service';
@@ -42,7 +43,7 @@ const SPLASH_LIMIT_MS = 8000;
 					><img ngSrc="/logo.png" width="40" height="40" priority alt="" /><span
 						class="brand-name"
 						[class.cook-hide-mobile]="theories()"
-						>Cooking</span
+						>{{ 'Cooking' | t }}</span
 					></a
 				>
 				@if (theories()) {
@@ -134,7 +135,7 @@ const SPLASH_LIMIT_MS = 8000;
 		@if (landing()) {
 		<footer class="cook-footer">
 			<div class="cook-shell">
-				<a routerLink="/" class="brand-name text-fg!">Cooking</a>
+				<a routerLink="/" class="brand-name text-fg!">{{ 'Cooking' | t }}</a>
 				<nav [attr.aria-label]="'Footer' | t">
 					<a routerLink="/sign-in" fragment="appearance-title">{{ 'Preferences' | t }}</a
 					><a routerLink="/privacy">{{ 'Privacy' | t }}</a
@@ -208,6 +209,12 @@ export class App {
 		inject(CookingPointsService);
 		inject(CookingPracticeService);
 		inject(CanonicalService).initialize();
+		const document = inject(DOCUMENT);
+		const i18n = inject(I18nService);
+		effect(() => {
+			const locale = i18n.languages.find((language) => language.code === i18n.language());
+			document.documentElement.lang = locale?.htmlLang ?? companyProfile.lang;
+		});
 		effect(() => {
 			if (!this.theories()) this.filters.panelOpen.set(false);
 		});
@@ -221,17 +228,19 @@ export class App {
 		});
 		const meta = inject(Meta);
 		const update = () => {
+			const path = this.url().replace(/\/$/, '') || '/';
+			const imageTitle = companyProfile.pageSeo[path]?.title ?? companyProfile.name;
 			meta.updateTag({
 				property: 'og:url',
 				content: buildCanonicalUrl(companyProfile.siteUrl, this._router.url),
 			});
 			meta.updateTag({
 				property: 'og:image:alt',
-				content: 'Cooking: learn the art and science of cooking',
+				content: imageTitle,
 			});
 			meta.updateTag({
 				name: 'twitter:image:alt',
-				content: 'Cooking: learn the art and science of cooking',
+				content: imageTitle,
 			});
 		};
 		update();

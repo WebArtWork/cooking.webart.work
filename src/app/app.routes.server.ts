@@ -9,8 +9,6 @@ export const serverRoutes: ServerRoute[] = [
 	{ path: 'practices/:slug', renderMode: RenderMode.Client },
 	// one page per recipe, 1,400 of them: drawn in the browser, from the recipe's own file
 	{ path: 'recipes/:slug', renderMode: RenderMode.Client },
-	{ path: 'profile', renderMode: RenderMode.Client },
-	{ path: 'sign-in', renderMode: RenderMode.Client },
 	prerender('restaurant', () => import('./pages/restaurant/restaurant.data').then((m) => m.RESTAURANTS)),
 	prerender('recipe', () => import('./pages/recipe/recipe.data').then((m) => m.RECIPES)),
 	prerender('chef', () => import('./pages/chef/chef.data').then((m) => m.CHEFS)),
